@@ -84,8 +84,15 @@ def post_detail(request: HttpRequest, post_id: int) -> HttpResponse:
 
 
 def category_posts(request: HttpRequest, category_slug: str) -> HttpResponse:
-    # Можно лучше:
-    # Контекст и шаблон подставляем непосредственно в вызов,
-    # чтобы не создавать одноразовые переменные
-    return render(request, 'blog/category.html',
-                  {'category_slug': category_slug})
+    category_posts_list = [
+        post for post in posts if post['category'] == category_slug
+    ]
+
+    return render(
+        request,
+        'blog/category.html',
+        {
+            'category_slug': category_slug,
+            'posts': category_posts_list,
+        }
+    )
